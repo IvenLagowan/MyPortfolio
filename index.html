@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Modern</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+
+<body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-white transition duration-300">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur shadow">
+  <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+    <h1 class="text-xl font-bold">MyPortfolio</h1>
+
+    <ul class="hidden md:flex gap-6">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button onclick="toggleDark()" class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded">
+      🌙
+    </button>
+  </div>
+</nav>
+
+<!-- HERO + FOTO PROFILE -->
+<section id="home" class="h-screen flex flex-col justify-center items-center text-center px-4">
+  
+  <img data-aos="zoom-in"
+       src="https://i.pravatar.cc/150?img=12"
+       class="w-32 h-32 rounded-full mb-4 border-4 border-blue-500 shadow-lg">
+
+  <h1 data-aos="fade-up" class="text-4xl md:text-6xl font-bold mb-4">
+    Halo, Saya Developer 🚀
+  </h1>
+
+  <p data-aos="fade-up" data-aos-delay="200" class="mb-6">
+    Membuat website modern & profesional
+  </p>
+
+  <a data-aos="fade-up" data-aos-delay="400"
+     href="#portfolio"
+     class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">
+    Lihat Portfolio
+  </a>
+</section>
+
+<!-- ABOUT + FOTO KARTUN -->
+<section id="about" class="py-20 max-w-5xl mx-auto px-4">
+  <h2 class="text-3xl font-bold text-center mb-10" data-aos="fade-up">About Me</h2>
+
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+
+    <!-- FOTO KARTUN -->
+    <div data-aos="fade-right">
+      <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=developer"
+           class="rounded-xl shadow bg-white p-4">
+    </div>
+
+    <div data-aos="fade-left">
+      <p>
+        Saya adalah seorang web developer yang fokus pada pembuatan website modern,
+        responsive, dan user-friendly. Saya suka desain minimal dan clean UI.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO DENGAN FOTO REAL -->
+<section id="portfolio" class="py-20 bg-gray-100 dark:bg-gray-800 px-4">
+  <h2 class="text-3xl font-bold text-center mb-10" data-aos="fade-up">Portfolio</h2>
+
+  <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+    <div data-aos="zoom-in" class="bg-white dark:bg-gray-700 p-4 rounded shadow hover:scale-105 transition">
+      <img src="https://source.unsplash.com/400x300/?website"
+           class="rounded mb-3">
+      <h3 class="font-bold">Landing Page</h3>
+      <p>Website modern untuk bisnis</p>
+    </div>
+
+    <div data-aos="zoom-in" data-aos-delay="200" class="bg-white dark:bg-gray-700 p-4 rounded shadow hover:scale-105 transition">
+      <img src="https://source.unsplash.com/400x300/?dashboard"
+           class="rounded mb-3">
+      <h3 class="font-bold">Dashboard Admin</h3>
+      <p>UI dashboard clean & interaktif</p>
+    </div>
+
+    <div data-aos="zoom-in" data-aos-delay="400" class="bg-white dark:bg-gray-700 p-4 rounded shadow hover:scale-105 transition">
+      <img src="https://source.unsplash.com/400x300/?app"
+           class="rounded mb-3">
+      <h3 class="font-bold">Mobile UI</h3>
+      <p>Design aplikasi mobile modern</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 max-w-4xl mx-auto px-4">
+  <h2 class="text-3xl font-bold text-center mb-10" data-aos="fade-up">Contact</h2>
+
+  <form data-aos="fade-up" class="space-y-4">
+    <input type="text" placeholder="Nama" class="w-full p-3 border rounded dark:bg-gray-800">
+    <input type="email" placeholder="Email" class="w-full p-3 border rounded dark:bg-gray-800">
+    <textarea placeholder="Pesan" class="w-full p-3 border rounded dark:bg-gray-800"></textarea>
+    <button class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">
+      Kirim
+    </button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 bg-gray-200 dark:bg-gray-800">
+  <p>&copy; 2026 MyPortfolio</p>
+</footer>
+
+<!-- SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  function toggleDark() {
+    document.documentElement.classList.toggle('dark');
+
+    if (document.documentElement.classList.contains('dark')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+
+</body>
+</html>
